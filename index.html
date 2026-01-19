@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calculator">
+    <h2>🔢 Smart Calculator</h2>
+
+    <input type="text" id="display" placeholder="Calculate or type date">
+
+    <div class="buttons">
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button onclick="add('/')">÷</button>
+
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button onclick="add('*')">×</button>
+
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button onclick="add('-')">−</button>
+
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="add('0')">0</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="add('+')">+</button>
+    </div>
+
+    <p class="hint">📅 Example: 19-12-2026</p>
+</div>
+
+<script>
+function add(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function calculate() {
+    const value = display.value.trim();
+
+    /* DATE TRIGGERS */
+    const birthdays = {
+        "19-12-2026": "Arafat",
+        "25-12-2026": "Munna",
+        "01-09-2026": "Yasin",
+        "18-03-2026": "Rahat"
+    };
+
+    if (birthdays[value]) {
+        localStorage.setItem("birthdayName", birthdays[value]);
+        document.body.classList.add("fade-out");
+        setTimeout(() => {
+            window.location.href = "birthday.html";
+        }, 1000);
+        return;
+    }
+
+    /* NORMAL CALCULATOR */
+    try {
+        display.value = eval(value);
+    } catch {
+        display.value = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
